@@ -1,0 +1,14 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Статьи{% endblock %} · Публикации</title>
+  <link rel="stylesheet" href="{% static 'articles/style.css' %}">
+</head>
+<body>
+  <header class="topbar"><a class="container brand" href="{% url 'articles:list' %}">Публикации</a></header>
+  <main class="container">{% block content %}{% endblock %}</main>
+</body>
+</html>

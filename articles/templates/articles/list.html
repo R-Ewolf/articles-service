@@ -1,0 +1,20 @@
+{% extends "articles/base.html" %}
+
+{% block content %}
+  <div class="page-heading">
+    <h1>Статьи</h1>
+    <a class="button primary" href="{% url 'articles:create' %}">Создать статью</a>
+  </div>
+  <div class="articles">
+    {% for article in articles %}
+      <article class="card">
+        <h2>{{ article.title }}</h2>
+        <time datetime="{{ article.updated_at|date:'c' }}">Обновлено {{ article.updated_at|date:"d.m.Y" }}</time>
+        <p class="article-text">{{ article.content }}</p>
+        <a class="button" href="{% url 'articles:edit' article.pk %}">Редактировать</a>
+      </article>
+    {% empty %}
+      <p class="card">Пока нет статей.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
